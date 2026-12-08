@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Expenses App</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+      min-height: 100vh;
+    }
+
+    /* Login Section with Background Image */
+    .login-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1rem;
+      background-image: linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.55)), url("images%20(1).jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .login-container {
+      background-color: rgba(255, 255, 255, 0.96);
+      padding: 2.5rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .login-container h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: #1e4b7a;
+    }
+
+    .input-group {
+      margin-bottom: 1.2rem;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      color: #555555;
+      font-size: 0.9rem;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid #cccccc;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+
+    .input-group input:focus {
+      outline: none;
+      border-color: #1e4b7a;
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #1e4b7a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .login-btn:hover {
+      background-color: #153659;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(90deg, #1d4ed8 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14);
+    }
+
+    .navbar h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.3px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .nav-btn {
+      background-color: #ffffff;
+      color: #1e3a8a;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .nav-btn:hover {
+      background-color: #fef08a;
+      transform: translateY(-1px);
+    }
+
+    /* Colorful Home Section */
+    #homeSection {
+      display: none;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 50%, #fef9c3 100%);
+      padding-bottom: 2rem;
+    }
+
+    .home-container {
+      max-width: 1160px;
+      margin: 2rem auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      padding: 2rem;
+      border-radius: 16px;
+      border: 2px solid #bae6fd;
+      box-shadow: 0 12px 28px rgba(30, 64, 175, 0.12);
+    }
+
+    /* Top Search Bar inside Home */
+    .top-search-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #ecfeff 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+    }
+
+    .search-bar-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.72rem 0.95rem;
+      border: 2px solid #60a5fa;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      background-color: #ffffff;
+      color: #0f172a;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #1d4ed8;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+    }
+
+    .google-search-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.72rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.25);
+    }
+
+    .google-search-btn:hover {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+    }
+
+    .clear-search-btn {
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 0.72rem 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .clear-search-btn:hover {
+      background-color: #fecaca;
+    }
+
+    .search-results-panel {
+      margin-top: 0.9rem;
+      display: none;
+      border-top: 1px solid #bfdbfe;
+      padding-top: 0.8rem;
+    }
+
+    .search-results-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+    }
+
+    .search-result-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      background-color: #ffffff;
+      border: 1px solid #dbeafe;
+      border-radius: 8px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.92rem;
+      color: #0f172a;
+    }
+
+    .search-go-btn {
+      background-color: #0f766e;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .search-go-btn:hover {
+      background-color: #115e59;
+    }
+
+    .home-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+      flex-wrap: wrap;
+      background: linear-gradient(120deg, #eef2ff 0%, #fdf2f8 100%);
+      padding: 1.15rem 1.35rem;
+      border-radius: 12px;
+      border-left: 6px solid #4f46e5;
+    }
+
+    .home-top-bar h2 {
+      color: #1e1b4b;
+      margin-bottom: 0.3rem;
+      font-size: 1.5rem;
+    }
+
+    .home-top-bar p {
+      color: #475569;
+      font-size: 0.96rem;
+      font-weight: 500;
+    }
+
+    .datetime-box {
+      text-align: right;
+      background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+      border: 1px solid #4338ca;
+      border-radius: 10px;
+      padding: 0.7rem 1.05rem;
+      min-width: 195px;
+      box-shadow: 0 4px 12px rgba(49, 46, 129, 0.2);
+    }
+
+    .date-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fde047;
+    }
+
+    .time-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 0.2rem;
+    }
+
+    .home-cards-grid {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .clickable-card {
+      flex: 1 1 225px;
+      min-width: 215px;
+      max-width: 245px;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px;
+      border: 2px solid #e2e8f0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+    }
+
+    .clickable-card:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    .card-expenses {
+      background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+      border-color: #93c5fd;
+    }
+
+    .card-expenses:hover {
+      border-color: #2563eb;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.22);
+    }
+
+    .card-expenses .click-hint {
+      color: #1d4ed8;
+    }
+
+    .card-shopping {
+      background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+      border-color: #6ee7b7;
+    }
+
+    .card-shopping:hover {
+      border-color: #059669;
+      box-shadow: 0 10px 20px rgba(5, 150, 105, 0.22);
+    }
+
+    .card-shopping .click-hint {
+      color: #047857;
+    }
+
+    .card-train {
+      background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%);
+      border-color: #fdba74;
+    }
+
+    .card-train:hover {
+      border-color: #ea580c;
+      box-shadow: 0 10px 20px rgba(234, 88, 12, 0.22);
+    }
+
+    .card-train .click-hint {
+      color: #c2410c;
+    }
+
+    .card-rapido {
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 100%);
+      border-color: #fde047;
+    }
+
+    .card-rapido:hover {
+      border-color: #eab308;
+      box-shadow: 0 10px 20px rgba(202, 138, 4, 0.24);
+    }
+
+    .card-rapido .click-hint {
+      color: #a16207;
+    }
+
+    .home-image {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .click-hint {
+      margin-top: 0.85rem;
+      min-height: 2.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    /* Sub-pages Shared Container */
+    #shoppingSection,
+    #trainBookingSection,
+    #rapidoSection {
+      display: none;
+    }
+
+    .shopping-container {
+      max-width: 650px;
+      margin: 2.5rem auto;
+      background-color: #ffffff;
+      padding: 2.5rem;
+      border-radius: 10px;
+      border: 4px solid #1e4b7a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .shopping-banner {
+      width: 100%;
+      max-width: 320px;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin: 0 auto 1.2rem auto;
+      display: block;
+    }
+
+    .shopping-container h2 {
+      color: #1e4b7a;
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .shopping-container p {
+      color: #555555;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .store-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .amazon-btn {
+      background-color: #ff9900;
+      color: #111827;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(255, 153, 0, 0.35);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .amazon-btn:hover {
+      background-color: #e68a00;
+      transform: scale(1.03);
+    }
+
+    .flipkart-btn {
+      background-color: #2874f0;
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(40, 116, 240, 0.35);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .flipkart-btn:hover {
+      background-color: #1d5ec9;
+      transform: scale(1.03);
+    }
+
+    .meesho-btn {
+      background-color: #9f2089;
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(159, 32, 137, 0.35);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .meesho-btn:hover {
+      background-color: #7e176c;
+      transform: scale(1.03);
+    }
+
+    .blinkit-btn {
+      background-color: #f8cb46;
+      color: #111827;
+      border: none;
+      padding: 0.85rem 2.2rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(248, 203, 70, 0.35);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .blinkit-btn:hover {
+      background-color: #e5b82e;
+      transform: scale(1.03);
+    }
+
+    .ixigo-btn {
+      display: inline-block;
+      background-color: #ec5b24;
+      color: #ffffff;
+      text-decoration: none;
+      border: none;
+      padding: 0.9rem 2.4rem;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(236, 91, 36, 0.35);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .ixigo-btn:hover {
+      background-color: #cf4915;
+      transform: scale(1.03);
+    }
+
+    .rapido-btn {
+      display: inline-block;
+      background-color: #facc15;
+      color: #111827;
+      text-decoration: none;
+      border: none;
+      padding: 0.9rem 2.4rem;
+      border-radius: 8px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(250, 204, 21, 0.35);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .rapido-btn:hover {
+      background-color: #eab308;
+      transform: scale(1.03);
+    }
+
+    /* Daily Expenses Page */
+    #expensesSection {
+      display: none;
+    }
+
+    .expenses-container {
+      max-width: 850px;
+      margin: 2.5rem auto;
+      background-color: #ffffff;
+      padding: 2rem;
+      border-radius: 10px;
+      border: 6px solid #1e4b7a;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .expenses-banner {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      margin: 0 auto 1rem auto;
+      border-radius: 8px;
+    }
+
+    .expenses-header {
+      text-align: center;
+      color: #1e4b7a;
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      border-bottom: 4px solid #c5d9c0;
+      padding-bottom: 0.8rem;
+    }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .add-form input {
+      padding: 0.65rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .add-btn {
+      background-color: #1e4b7a;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.65rem 1rem;
+    }
+
+    .add-btn:hover {
+      background-color: #153659;
+    }
+
+    .del-btn {
+      background-color: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 5px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .del-btn:hover {
+      background-color: #b91c1c;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      border: 1px solid #64748b;
+      padding: 0.8rem;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    th {
+      background-color: #f8fafc;
+      color: #1e293b;
+      font-weight: 700;
+    }
+
+    .total-row {
+      font-weight: 700;
+      background-color: #f1f5f9;
+      color: #1e4b7a;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Login Page -->
+  <div id="loginSection" class="login-wrapper">
+    <div class="login-container">
+      <h2>Login</h2>
+      <form onsubmit="goToHome(event)">
+        <div class="input-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" value="admin" placeholder="Enter username" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" value="1234" placeholder="Enter password">
+        </div>
+
+        <button type="submit" class="login-btn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Home Page -->
+  <div id="homeSection">
+    <nav class="navbar">
+      <h1>All Are Equal ☪🕉✝</h1>
+      <button class="nav-btn" onclick="goToLogin()">Logout</button>
+    </nav>
+
+    <div class="home-container">
+      <!-- Top Search Bar -->
+      <div class="top-search-box">
+        <div class="search-bar-row">
+          <input
+            type="text"
+            id="homeSearchInput"
+            class="search-input"
+            placeholder="Expenses, store (Amazon/Hotel), train, rapido, illa Google-la search panna type pannunga..."
+            oninput="handleHomeSearch()"
+            onkeydown="handleSearchKeydown(event)"
+          >
+          <button type="button" class="google-search-btn" onclick="searchOnGoogle()">Google Search</button>
+          <button type="button" class="clear-search-btn" onclick="clearHomeSearch()">Clear</button>
+        </div>
+        <div id="searchResultsPanel" class="search-results-panel"></div>
+      </div>
+
+      <div class="home-top-bar">
+        <div>
+          <h2 id="welcomeText">Welcome!</h2>
+          <p>Keela irukira card-a click pannunga:</p>
+        </div>
+
+        <div class="datetime-box">
+          <div id="currentDate" class="date-text">--/--/----</div>
+          <div id="currentTime" class="time-text">--:--:--</div>
+        </div>
+      </div>
+
+      <div class="home-cards-grid">
+        <div class="clickable-card card-expenses" onclick="openExpenses()">
+          <img src="images.jpg" alt="Daily Expenses" class="home-image">
+          <div class="click-hint">Daily Expenses Sheet &rarr;</div>
+        </div>
+
+        <div class="clickable-card card-shopping" onclick="openShoppingPage()">
+          <img src="https://images.stockcake.com/public/c/2/3/c23d2fe4-1e0b-4b6d-baf9-2ff1619caeb4_large/shopping-bag-exchange-stockcake.jpg" alt="Shopping" class="home-image">
+          <div class="click-hint">Shopping &rarr;</div>
+        </div>
+
+        <div class="clickable-card card-train" onclick="openTrainBookingPage()">
+          <img src="OIP.jpg" alt="Train Booking" class="home-image">
+          <div class="click-hint">Train Booking &rarr;</div>
+        </div>
+
+        <div class="clickable-card card-rapido" onclick="openRapidoPage()">
+          <img src="images%20(2).jpg" alt="Rapido" class="home-image">
+          <div class="click-hint">Rapido &rarr;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Shopping Page -->
+  <div id="shoppingSection">
+    <nav class="navbar">
+      <h1>Shopping</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="backToHome()">&larr; Home</button>
+        <button class="nav-btn" onclick="goToLogin()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="shopping-container">
+      <img src="https://images.stockcake.com/public/c/2/3/c23d2fe4-1e0b-4b6d-baf9-2ff1619caeb4_large/shopping-bag-exchange-stockcake.jpg" alt="Shopping" class="shopping-banner">
+      <h2>Online Shopping</h2>
+      <p>Shopping panna keela irukira store button-a click pannunga:</p>
+      <div class="store-buttons">
+        <button type="button" class="amazon-btn" onclick="openStore('amazon')">Amazon</button>
+        <button type="button" class="flipkart-btn" onclick="openStore('flipkart')">Flipkart</button>
+        <button type="button" class="meesho-btn" onclick="openStore('meesho')">Meesho</button>
+        <button type="button" class="blinkit-btn" onclick="openStore('blinkit')">Blinkit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Train Booking Page -->
+  <div id="trainBookingSection">
+    <nav class="navbar">
+      <h1>Train Booking</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="backToHome()">&larr; Home</button>
+        <button class="nav-btn" onclick="goToLogin()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="shopping-container">
+      <img src="OIP.jpg" alt="Train Booking" class="shopping-banner">
+      <h2>Train Ticket Booking</h2>
+      <p>Train booking website-kku poga keela irukira Train Booking button-a click pannunga:</p>
+      <div class="store-buttons">
+        <a
+          href="https://www.ixigo.com/trains?utm_source=bing&utm_medium=paid_search_bing_trains&utm_campaign=train_search_desktop_bing&msclkid=034c722efcb5115ea329193962b7f247&utm_term=train%20booking&utm_content=Ad%20group%201"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ixigo-btn"
+        >Train Booking</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Rapido Page -->
+  <div id="rapidoSection">
+    <nav class="navbar">
+      <h1>Rapido</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="backToHome()">&larr; Home</button>
+        <button class="nav-btn" onclick="goToLogin()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="shopping-container">
+      <img src="images%20(2).jpg" alt="Rapido" class="shopping-banner">
+      <h2>Rapido Bike &amp; Auto</h2>
+      <p>Rapido website open panna keela irukira button-a click pannunga:</p>
+      <div class="store-buttons">
+        <a
+          href="https://www.rapido.bike/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="rapido-btn"
+        >Open Rapido</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Daily Expenses Page -->
+  <div id="expensesSection">
+    <nav class="navbar">
+      <h1>Daily Expenses Tracker</h1>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="backToHome()">&larr; Home</button>
+        <button class="nav-btn" onclick="goToLogin()">Logout</button>
+      </div>
+    </nav>
+
+    <div class="expenses-container">
+      <img src="images.jpg" alt="Daily Expenses Sheet" class="expenses-banner">
+      <h2 class="expenses-header">Daily Expenses</h2>
+
+      <form class="add-form" onsubmit="addExpense(event)">
+        <input type="date" id="expDate" required>
+        <input type="text" id="expItem" placeholder="Expense (e.g., Lunch)" required>
+        <input type="text" id="expStore" placeholder="Store (e.g., Hotel)" required>
+        <input type="number" step="0.01" min="0" id="expCost" placeholder="Cost (e.g., 120)" required>
+        <button type="submit" class="add-btn">+ Add</button>
+      </form>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Expense</th>
+            <th>Store</th>
+            <th>Cost</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="expenseTableBody"></tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td colspan="3">Total Expenses</td>
+            <td id="totalCost">₹0.00</td>
+            <td>-</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const TRAIN_BOOKING_URL = "https://www.ixigo.com/trains?utm_source=bing&utm_medium=paid_search_bing_trains&utm_campaign=train_search_desktop_bing&msclkid=034c722efcb5115ea329193962b7f247&utm_term=train%20booking&utm_content=Ad%20group%201";
+    const RAPIDO_URL = "https://www.rapido.bike/";
+
+    const STORE_URLS = {
+      amazon: "https://www.amazon.in/?&tag=googhydrabk1-21&ref=pd_sl_5szpgfto9i_e&adgrpid=155259813593&hvpone=&hvptwo=&hvadid=831286012508&hvpos=&hvnetw=g&hvrand=5206920560229085319&hvqmt=e&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9148239&hvtargid=kwd-64107830&hvcampaign=20577402623&hydadcr=14452_2486914&mcid=e9c68a2d0f333bcaacd29ec00843c329&hvocijid=5206920560229085319--&hvexpln=nav&gad_source=1",
+      flipkart: "https://www.flipkart.com/",
+      meesho: "https://www.meesho.com/",
+      blinkit: "https://blinkit.com/?srsltid=AY6E963BxKisjy57NNx4zEXw0i0pVVgxUD-inBJjYseKU2MIQG6nTHXJ"
+    };
+
+    let expenses = JSON.parse(localStorage.getItem("dailyExpenses")) || [];
+    let clockInterval = null;
+
+    function updateDateTime() {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, "0");
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const year = now.getFullYear();
+
+      document.getElementById("currentDate").textContent = `${day}/${month}/${year}`;
+      document.getElementById("currentTime").textContent = now.toLocaleTimeString("en-IN", { hour12: true });
+
+      localStorage.setItem("lastLoginDate", `${day}/${month}/${year}`);
+      localStorage.setItem("lastLoginTime", now.toLocaleTimeString("en-IN", { hour12: true }));
+    }
+
+    function setDefaultExpenseDate() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      document.getElementById("expDate").value = `${yyyy}-${mm}-${dd}`;
+    }
+
+    function goToHome(event) {
+      event.preventDefault();
+      const user = document.getElementById("username").value.trim() || "admin";
+      document.getElementById("welcomeText").textContent = "Welcome, " + user + "!";
+
+      updateDateTime();
+      if (!clockInterval) {
+        clockInterval = setInterval(updateDateTime, 1000);
+      }
+
+      document.getElementById("loginSection").style.display = "none";
+      document.getElementById("homeSection").style.display = "block";
+    }
+
+    function openShoppingPage() {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("shoppingSection").style.display = "block";
+    }
+
+    function openTrainBookingPage() {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("trainBookingSection").style.display = "block";
+    }
+
+    function openRapidoPage() {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("rapidoSection").style.display = "block";
+    }
+
+    function openStore(storeKey) {
+      const url = STORE_URLS[storeKey];
+      if (url) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function openExpenses() {
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("expensesSection").style.display = "block";
+      setDefaultExpenseDate();
+      renderExpenses();
+    }
+
+    function backToHome() {
+      document.getElementById("expensesSection").style.display = "none";
+      document.getElementById("shoppingSection").style.display = "none";
+      document.getElementById("trainBookingSection").style.display = "none";
+      document.getElementById("rapidoSection").style.display = "none";
+      document.getElementById("homeSection").style.display = "block";
+    }
+
+    function goToLogin() {
+      clearInterval(clockInterval);
+      clockInterval = null;
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("shoppingSection").style.display = "none";
+      document.getElementById("trainBookingSection").style.display = "none";
+      document.getElementById("rapidoSection").style.display = "none";
+      document.getElementById("expensesSection").style.display = "none";
+      document.getElementById("loginSection").style.display = "flex";
+    }
+
+    function saveExpenses() {
+      localStorage.setItem("dailyExpenses", JSON.stringify(expenses));
+    }
+
+    function renderExpenses() {
+      const tableBody = document.getElementById("expenseTableBody");
+      tableBody.innerHTML = "";
+      let total = 0;
+
+      expenses.forEach((exp, index) => {
+        total += exp.cost;
+
+        const row = document.createElement("tr");
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = exp.date;
+
+        const itemCell = document.createElement("td");
+        itemCell.textContent = exp.item;
+
+        const storeCell = document.createElement("td");
+        storeCell.textContent = exp.store;
+
+        const costCell = document.createElement("td");
+        costCell.textContent = `₹${exp.cost.toFixed(2)}`;
+
+        const actionCell = document.createElement("td");
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "del-btn";
+        delBtn.textContent = "Delete";
+        delBtn.onclick = () => deleteExpense(index);
+        actionCell.appendChild(delBtn);
+
+        row.append(dateCell, itemCell, storeCell, costCell, actionCell);
+        tableBody.appendChild(row);
+      });
+
+      document.getElementById("totalCost").textContent = "₹" + total.toFixed(2);
+    }
+
+    function addExpense(event) {
+      event.preventDefault();
+
+      const date = document.getElementById("expDate").value;
+      const item = document.getElementById("expItem").value.trim();
+      const store = document.getElementById("expStore").value.trim();
+      const cost = parseFloat(document.getElementById("expCost").value);
+
+      if (isNaN(cost) || cost < 0) return;
+
+      expenses.push({ date, item, store, cost });
+      saveExpenses();
+      renderExpenses();
+
+      event.target.reset();
+      setDefaultExpenseDate();
+    }
+
+    function deleteExpense(index) {
+      expenses.splice(index, 1);
+      saveExpenses();
+      renderExpenses();
+    }
+
+    /* Home Top Search Functions */
+    function handleHomeSearch() {
+      const rawQuery = document.getElementById("homeSearchInput").value.trim();
+      const panel = document.getElementById("searchResultsPanel");
+
+      if (!rawQuery) {
+        panel.style.display = "none";
+        panel.innerHTML = "";
+        return;
+      }
+
+      const q = rawQuery.toLowerCase();
+      const matches = [];
+
+      if ("daily expenses".includes(q) || "expenses".includes(q) || "expense".includes(q) || "sheet".includes(q)) {
+        matches.push({
+          label: "Page: Daily Expenses Sheet",
+          actionLabel: "Open",
+          onClick: () => openExpenses()
+        });
+      }
+
+      if ("shopping".includes(q) || "shop".includes(q) || "store".includes(q)) {
+        matches.push({
+          label: "Page: Online Shopping Stores",
+          actionLabel: "Open",
+          onClick: () => openShoppingPage()
+        });
+      }
+
+      if ("train booking".includes(q) || "train".includes(q) || "ixigo".includes(q) || "ticket".includes(q)) {
+        matches.push({
+          label: "Page: Train Booking",
+          actionLabel: "Open",
+          onClick: () => openTrainBookingPage()
+        });
+      }
+
+      if ("rapido".includes(q) || "bike".includes(q) || "auto".includes(q) || "ride".includes(q)) {
+        matches.push({
+          label: "Page: Rapido",
+          actionLabel: "Open",
+          onClick: () => openRapidoPage()
+        });
+      }
+
+      Object.keys(STORE_URLS).forEach((storeKey) => {
+        if (storeKey.includes(q)) {
+          const title = storeKey.charAt(0).toUpperCase() + storeKey.slice(1);
+          matches.push({
+            label: `Store: ${title}`,
+            actionLabel: "Visit",
+            onClick: () => openStore(storeKey)
+          });
+        }
+      });
+
+      expenses.forEach((exp) => {
+        const hit =
+          (exp.item && exp.item.toLowerCase().includes(q)) ||
+          (exp.store && exp.store.toLowerCase().includes(q)) ||
+          (exp.date && exp.date.toLowerCase().includes(q)) ||
+          String(exp.cost).includes(q);
+
+        if (hit) {
+          matches.push({
+            label: `Expense: ${exp.item} (${exp.store}) — ₹${Number(exp.cost).toFixed(2)} on ${exp.date}`,
+            actionLabel: "View Sheet",
+            onClick: () => openExpenses()
+          });
+        }
+      });
+
+      panel.style.display = "block";
+      panel.innerHTML = "";
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "search-results-title";
+      titleEl.textContent = matches.length > 0
+        ? `Unga app-la kidaicha results (${matches.length}):`
+        : "Unga app-la match illa — 'Google Search' click panni Google-la search pannalam.";
+      panel.appendChild(titleEl);
+
+      matches.slice(0, 6).forEach((m) => {
+        const row = document.createElement("div");
+        row.className = "search-result-item";
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = m.label;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "search-go-btn";
+        btn.textContent = m.actionLabel;
+        btn.onclick = m.onClick;
+
+        row.append(textSpan, btn);
+        panel.appendChild(row);
+      });
+
+      const googleRow = document.createElement("div");
+      googleRow.className = "search-result-item";
+
+      const gSpan = document.createElement("span");
+      gSpan.textContent = `Google-la "${rawQuery}" search pannunga`;
+
+      const gBtn = document.createElement("button");
+      gBtn.type = "button";
+      gBtn.className = "search-go-btn";
+      gBtn.textContent = "Google";
+      gBtn.onclick = () => searchOnGoogle();
+
+      googleRow.append(gSpan, gBtn);
+      panel.appendChild(googleRow);
+    }
+
+    function searchOnGoogle() {
+      const q = document.getElementById("homeSearchInput").value.trim();
+      if (!q) {
+        document.getElementById("homeSearchInput").focus();
+        return;
+      }
+      const googleUrl = "https://www.google.com/search?q=" + encodeURIComponent(q);
+      window.open(googleUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function handleSearchKeydown(event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        searchOnGoogle();
+      }
+    }
+
+    function clearHomeSearch() {
+      document.getElementById("homeSearchInput").value = "";
+      const panel = document.getElementById("searchResultsPanel");
+      panel.style.display = "none";
+      panel.innerHTML = "";
+    }
+  </script>
+
+</body>
+</html>
